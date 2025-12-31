@@ -1,0 +1,20 @@
+services:
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    image: kpihx-client
+    container_name: client
+
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    image: kpihx-server
+    ports:
+      - "9999:9999"
+    restart: unless-stopped
+    container_name: server
+
+# Note: services are independent.

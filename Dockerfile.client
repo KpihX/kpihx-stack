@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy packaging metadata and source
+COPY pyproject.toml /app/
+COPY src /app/src
+COPY README.md ./
+
+# Use system python inside the image (no virtualenv). Install uv to run tasks.
+RUN pip install --no-cache-dir uv .
+
+ENV PYTHONUNBUFFERED=1
+
+# Use `uv run client` as entrypoint so we can pass the URL as the service command in compose.
+ENTRYPOINT ["uv", "run", "client"]

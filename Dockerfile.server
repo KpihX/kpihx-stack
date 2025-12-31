@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy packaging metadata and source
+COPY pyproject.toml /app/
+COPY src /app/src
+COPY README.md ./
+
+# Install package into system Python in the image (no virtualenv)
+RUN pip install --no-cache-dir .
+
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 9999
+
+# Default runs the server module; CLI options can be provided via CMD or docker run args
+ENTRYPOINT ["python", "-m", "kpihx_stack.server.main"]
+CMD ["--host", "0.0.0.0", "--port", "9999"]

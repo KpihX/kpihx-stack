@@ -1,0 +1,32 @@
+[project]
+name = "kpihx-stack"
+version = "0.1.0"
+description = "Lightweight example stack providing a simple server and client CLI for demos and tutorials."
+readme = "README.md"
+authors = [
+    { name = "Ivann KAMDEM", email = "kapoivha@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.21.0",
+    "PyYAML>=6.0",
+]
+
+keywords = ["cli", "server", "tutorial", "example", "python"]
+
+[project.urls]
+"github" = "https://github.com/kpihx/kpihx-stack"
+"gitlab" = "https://gitlab.com/kpihx/kpihx-stack"
+
+[project.scripts]
+server = "kpihx_stack.server.main:main"
+client = "kpihx_stack.client.main:main"
+
+[build-system]
+requires = ["uv_build>=0.9.21,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]

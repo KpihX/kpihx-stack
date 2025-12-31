@@ -1,0 +1,5 @@
+server:
+  host: 0.0.0.0
+  port: 9999
+  recv_buffer: 65536
+  max_requests: 5
